@@ -333,6 +333,16 @@ function clickEnabledStartButton(selector: string) {
 
 // --- Handler Implementations ---
 
+// The launch window is hidden, so the page's own layout must not block a
+// requested POE1 start. Prefer a visible control, then any enabled one.
+function clickPoe1HomeStart() {
+  if (clickEnabledStartButton(SELECTORS.POE1.BTN_GAME_START)) return true;
+  const button = Array.from(
+    document.querySelectorAll<HTMLElement>(SELECTORS.POE1.BTN_GAME_START),
+  ).find((el) => !el.closest(disabledControl));
+  return safeClick(button ?? null, "POE1 game start");
+}
+
 /**
  * POE1 Main Page Handler
  * Matches the Kakao PoE1 homepage during a game-start flow.
@@ -348,7 +358,7 @@ const PoeMainHandler: PageHandler = {
 
     observeAndInteract(
       (obs) => {
-        if (clickEnabledStartButton(SELECTORS.POE1.BTN_GAME_START)) {
+        if (clickPoe1HomeStart()) {
           logger.log("[PoeMainHandler] Clicked POE1 Start Button");
           if (obs) obs.disconnect();
           return true;

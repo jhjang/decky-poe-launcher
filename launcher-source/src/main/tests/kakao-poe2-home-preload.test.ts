@@ -733,6 +733,40 @@ describe("current Kakao POE2 homepage start flow", () => {
   });
 });
 
+describe("POE1 homepage start control", () => {
+  // Official POE1 markup: an anchor whose inline handler calls kgPoe.launch().
+  const anchor =
+    '<a id="signupButton" href="#"><span>지금 무료로 플레이하기</span></a>';
+  it.each(["display:none", "visibility:hidden", "opacity:0"])(
+    "starts from a control hidden by page layout (%s)",
+    async (style) => {
+      document.body.innerHTML = `<div style="${style}">${anchor}</div>`;
+      const started = vi.fn();
+      document.querySelector("a")!.addEventListener("click", started);
+      await loadPage("POE1");
+      await vi.advanceTimersByTimeAsync(11000);
+      expect(started).toHaveBeenCalledOnce();
+      expect(ipcRenderer.send).not.toHaveBeenCalledWith(
+        "kakao:automation-failure",
+        expect.anything(),
+      );
+      expect(vi.getTimerCount()).toBe(0);
+    },
+  );
+  it("still waits for a layout-hidden control that is disabled", async () => {
+    document.body.innerHTML = `<div style="display:none">${anchor}</div>`;
+    const button = document.querySelector("a")!;
+    button.setAttribute("aria-disabled", "true");
+    const started = vi.fn();
+    button.addEventListener("click", started);
+    await loadPage("POE1");
+    expect(started).not.toHaveBeenCalled();
+    button.removeAttribute("aria-disabled");
+    await vi.advanceTimersByTimeAsync(1);
+    expect(started).toHaveBeenCalledOnce();
+  });
+});
+
 describe.each(["POE1", "POE2"])("%s game start readiness", (game) => {
   function addButton() {
     const button = document.createElement("button");
