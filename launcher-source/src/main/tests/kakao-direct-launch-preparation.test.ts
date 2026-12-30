@@ -601,6 +601,25 @@ describe("Kakao direct launch preparation lifecycle", () => {
     expect(mocks.spawn).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ["POE1", "poe", true],
+    ["POE1", "POE", true],
+    ["POE1", "poe1", true],
+    ["POE1", "poe2", false],
+    ["POE2", "poe2", true],
+    ["POE2", "poe", false],
+    ["POE2", "poe1", false],
+  ] as const)("handles a %s start with Kakao game code %s", async (game, code, launches) => {
+    const { watchKakao } = await import("../game/poe1-navigation");
+    watchKakao(game);
+    const { launchKakaoGameDirect } = await import("../game/KakaoDirectLaunch");
+    const ctx = { getConfig: () => ({ activeGame: game }), disableValidationMode: vi.fn() };
+    expect(await launchKakaoGameDirect(
+      ctx as never, "kakaogamesstarter://" + code + "|live|a.exe|test|user",
+    )).toBe(launches);
+    expect(mocks.spawn).toHaveBeenCalledTimes(launches ? 1 : 0);
+  });
+
   it("does not start POE1 with MAKO if switching to DirectX 12 failed", async () => {
     const { watchKakao } = await import("../game/poe1-navigation");
     watchKakao("POE1");

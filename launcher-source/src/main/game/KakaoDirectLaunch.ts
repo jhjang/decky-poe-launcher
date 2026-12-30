@@ -59,6 +59,12 @@ const KAKAO_CLIENT_EXECUTABLES = {
   POE2: [...KAKAO_CLIENTS].reverse(),
 };
 
+// Kakao's own code for POE1 is "poe" (as in /gamestart/poe.html), not "poe1".
+const KAKAO_GAME_CODES: Record<KakaoAttempt["gameId"], readonly string[]> = {
+  POE1: ["poe", "poe1"],
+  POE2: ["poe2"],
+};
+
 // Reserve both protocols, but never forward arbitrary payloads to an OS handler.
 function starterScheme(url: string) {
   return STARTER_SCHEME_PREFIXES.find(
@@ -234,9 +240,8 @@ export const launchKakaoGameDirect = async (
   // Security callbacks can have the same number of fields as a real launch.
   // Keep the current web flow alive for a subsequent authenticated game URL.
   const command = payload.split("|", 1)[0].toLowerCase();
-  if (command !== gameId.toLowerCase()) {
-    if (!attempt.navigating() || command === "poe1" || command === "poe2")
-      return false;
+  if (!KAKAO_GAME_CODES[attempt.gameId].includes(command)) {
+    if (!attempt.navigating()) return false;
     if (command === "pcverifyv2" || command === "pcregisterv2") {
       attempt.clearReplacement();
       const action = command === "pcverifyv2" ? "확인" : "등록";
@@ -257,6 +262,8 @@ export const launchKakaoGameDirect = async (
       } finally {
         handoff.finishPC();
       }
+    } else {
+      logger.warn("[KakaoDirectLaunch] Ignoring starter protocol for another or unknown game.");
     }
     return false;
   }
