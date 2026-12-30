@@ -1,7 +1,7 @@
 {
-  "version": "1.4.2-sd.48",
-  "build": 32,
-  "sha256": "645f46484352450449cc0311e9efd50c037f4e0a3d713307b72d878a59e07750",
+  "version": "1.4.2-sd.48-fork.1",
+  "build": 33,
+  "sha256": "2861cec3e42efd0fcb6252f2ea2ece1bfa669a5b1297bcbcaeba59ce0e543ab7",
   "features": [
     "Separate POE1 and POE2 game removal with confirmation and recovery checks",
     "Electron exit and automatic return during gameplay",
