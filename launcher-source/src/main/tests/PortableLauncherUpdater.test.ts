@@ -13,7 +13,7 @@ const manifest = {
   schema: 1,
   build: 2,
   version: "1.4.2-sd.20",
-  url: "https://github.com/sunim87/decky-poe-launcher/releases/download/v0.1.1/runtime.zip",
+  url: "https://github.com/jhjang/decky-poe-launcher/releases/download/v0.1.1/runtime.zip",
   size: 100,
   sha256: "a".repeat(64),
 };

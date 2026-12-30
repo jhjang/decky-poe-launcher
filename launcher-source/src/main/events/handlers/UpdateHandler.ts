@@ -222,7 +222,7 @@ const checkForUpdatesSmart = async () => {
   try {
     // [SteamDeck] 업데이트는 이 포크의 릴리즈에서 받는다 (app-update.yml의
     // publish 설정과 일치시켜, 사전 태그 확인도 같은 저장소를 보게 한다).
-    const repo = "sunim87/decky-poe-launcher";
+    const repo = "jhjang/decky-poe-launcher";
     const url = `https://api.github.com/repos/${repo}/releases/latest`;
 
     logger.log(

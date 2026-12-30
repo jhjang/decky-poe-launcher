@@ -118,7 +118,7 @@ def package(root, launcher, reuse):
         metadata = {'version': config['launcherVersion'], 'build': config['build'], 'sha256': digest}
         release = {**metadata, 'features': FEATURES}
         feed = {'schema': 1, **metadata, 'size': size,
-                'url': f'https://github.com/sunim87/decky-poe-launcher/releases/download/v{version}/POE-Launcher-runtime-v{version}.zip'}
+                'url': f'https://github.com/jhjang/decky-poe-launcher/releases/download/v{version}/POE-Launcher-runtime-v{version}.zip'}
         for name, data in [('release.json', release), ('launcher-update.json', feed)]:
             (stage / name).write_text(json.dumps(data, indent=2), encoding='utf8')
 

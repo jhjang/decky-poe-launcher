@@ -1,4 +1,6 @@
-# Decky POE Launcher v0.1.14
+# Decky POE Launcher v0.1.14-fork.1
+
+> 카카오 POE1 실행 수정을 더한 [sunim87/decky-poe-launcher](https://github.com/sunim87/decky-poe-launcher) v0.1.14의 비공식 포크 빌드입니다. [설치 ZIP 다운로드](https://github.com/jhjang/decky-poe-launcher/releases/download/v0.1.14-fork.1/Decky-POE-Launcher-v0.1.14-fork.1.zip) · 런처 1.4.2-sd.48-fork.1(빌드 33). 아래는 원본 v0.1.14의 설명입니다.
 
 [설치 ZIP 다운로드](https://github.com/sunim87/decky-poe-launcher/releases/download/v0.1.14/Decky-POE-Launcher-v0.1.14.zip) · [v0.1.14 변경 내역](https://github.com/sunim87/decky-poe-launcher/releases/tag/v0.1.14) · [버그 제보](https://github.com/sunim87/decky-poe-launcher/issues)
 

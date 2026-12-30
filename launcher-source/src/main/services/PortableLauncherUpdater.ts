@@ -10,9 +10,9 @@ import { assertPoeStopped } from "../game/fsr-lite";
 import type { UpdateStatus } from "../../shared/types";
 
 const FEED =
-  "https://github.com/sunim87/decky-poe-launcher/releases/latest/download/launcher-update.json";
+  "https://github.com/jhjang/decky-poe-launcher/releases/latest/download/launcher-update.json";
 const PREFIX =
-  "https://github.com/sunim87/decky-poe-launcher/releases/download/";
+  "https://github.com/jhjang/decky-poe-launcher/releases/download/";
 interface Manifest {
   schema: number;
   build: number;

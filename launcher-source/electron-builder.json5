@@ -38,7 +38,7 @@
   ],
   publish: {
     provider: "github",
-    owner: "sunim87",
+    owner: "jhjang",
     repo: "decky-poe-launcher",
     releaseType: "prerelease",
   },

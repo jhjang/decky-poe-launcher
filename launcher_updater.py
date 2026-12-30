@@ -12,8 +12,8 @@ import time
 import urllib.request
 import zipfile
 
-FEED = 'https://github.com/sunim87/decky-poe-launcher/releases/latest/download/launcher-update.json'
-DOWNLOAD_PREFIX = 'https://github.com/sunim87/decky-poe-launcher/releases/download/'
+FEED = 'https://github.com/jhjang/decky-poe-launcher/releases/latest/download/launcher-update.json'
+DOWNLOAD_PREFIX = 'https://github.com/jhjang/decky-poe-launcher/releases/download/'
 MAX_ARCHIVE = 1536 * 1024 * 1024
 GAMEPAD_WRAPPER = """if [ -f "$base/launcher/resources/gamepad_bridge.py" ] && pad_dir=$(mktemp -d "$base/.gamepad-XXXXXX"); then
   export POE_GAMEPAD_STATE="$pad_dir/state.json"

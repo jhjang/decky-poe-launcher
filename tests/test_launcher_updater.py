@@ -28,7 +28,7 @@ class Tests(unittest.TestCase):
             z.writestr('POE2 Unofficial Launcher.exe', b'new')
             z.writestr('resources/app.asar', b'app')
         self.data = buffer.getvalue()
-        self.manifest = {'schema':1,'build':2,'version':'new','url':'https://github.com/sunim87/decky-poe-launcher/releases/download/v0.1.1/runtime.zip','size':len(self.data),'sha256':hashlib.sha256(self.data).hexdigest()}
+        self.manifest = {'schema':1,'build':2,'version':'new','url':'https://github.com/jhjang/decky-poe-launcher/releases/download/v0.1.1/runtime.zip','size':len(self.data),'sha256':hashlib.sha256(self.data).hexdigest()}
         self.updater.opener = lambda *args, **kwargs: io.BytesIO(self.data)
         self.guard = patch('launcher_updater.ensure_stopped'); self.guard.start(); self.addCleanup(self.guard.stop)
 

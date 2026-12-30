@@ -9,7 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-REPO = 'sunim87/decky-poe-launcher'
+REPO = 'jhjang/decky-poe-launcher'
 root = Path(__file__).resolve().parents[1]
 version = json.loads((root / 'package.json').read_text(encoding='utf8'))['version']
 tag = 'v' + version
@@ -28,7 +28,7 @@ def request(path, data=None, method=None, binary=False):
         content = response.read()
         return json.loads(content) if content else {}
 
-assert request('/user')['login'] == 'sunim87', 'Unexpected GitHub account'
+assert request('/user')['login'] == 'jhjang', 'Unexpected GitHub account'
 if sys.argv[1] == 'create':
     try: repo = request('/repos/' + REPO)
     except urllib.error.HTTPError as error:
